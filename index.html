@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Galal | Full Stack Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">AG<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text" data-aos="fade-right">
+            <p class="hello">Hello, I'm 👋</p>
+            <h1>Abdullah<br><span>Galal Elsayed</span></h1>
+            <h2>Full Stack Developer</h2>
+            <p class="vision">
+                Passionate about becoming a professional Full Stack Developer,
+                building impactful applications and working on large-scale projects
+                that make a real difference.
+            </p>
+            <div class="hero-btns">
+                <a href="projects.html" class="btn">View Projects</a>
+                <a href="contact.html" class="btn btn-outline">Hire Me</a>
+            </div>
+        </div>
+
+        <div class="hero-3d" data-aos="fade-left">
+            <div class="cube-wrapper">
+                <div class="cube">
+                    <div class="face front">AG</div>
+                    <div class="face back">DEV</div>
+                    <div class="face left">CODE</div>
+                    <div class="face right">BUILD</div>
+                    <div class="face top">CREATE</div>
+                    <div class="face bottom">DEPLOY</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-card" data-aos="fade-up">
+            <h2 class="section-title">About <span>Me</span></h2>
+            <p>
+                I'm a dedicated Full Stack Developer in the making, currently mastering
+                <strong>Python, React, Java,</strong> and <strong>C#</strong>.
+                My goal is to grow into a professional developer who builds large-scale,
+                meaningful applications. I believe every line of code is a step closer
+                to turning ideas into reality.
+            </p>
+            <div class="about-stats">
+                <div class="stat" data-aos="zoom-in" data-aos-delay="100">
+                    <h3>4+</h3>
+                    <p>Technologies</p>
+                </div>
+                <div class="stat" data-aos="zoom-in" data-aos-delay="200">
+                    <h3>100%</h3>
+                    <p>Dedication</p>
+                </div>
+                <div class="stat" data-aos="zoom-in" data-aos-delay="300">
+                    <h3>∞</h3>
+                    <p>Passion to Learn</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Designed & Built by <span>Abdullah Galal Elsayed</span> 💜</p>
+        <p class="footer-sub">Full Stack Developer in the making</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true });
+
+        // MATRIX BACKGROUND
+        const mc = document.getElementById('matrixCanvas');
+        const cx = mc.getContext('2d');
+        mc.width = window.innerWidth;
+        mc.height = window.innerHeight;
+
+        const chars = 'PYTHONREACTJAVACSHARPABDULLAHGALAL01';
+        const fontSize = 14;
+        const cols = Math.floor(mc.width / fontSize);
+        const drops = Array(cols).fill(1);function drawMatrix() {
+            cx.fillStyle = 'rgba(10,10,15,0.05)';
+            cx.fillRect(0, 0, mc.width, mc.height);
+            cx.font = fontSize + 'px monospace';
+            drops.forEach((y, i) => {
+                const char = chars[Math.floor(Math.random() * chars.length)];
+                cx.fillStyle = i % 3 === 0 ? '#8b5cf6' : '#6366f1';
+                cx.fillText(char, i * fontSize, y * fontSize);
+                if (y * fontSize > mc.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            });
+        }
+        setInterval(drawMatrix, 50);
+
+        window.addEventListener('resize', () => {
+            mc.width = window.innerWidth;
+            mc.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
